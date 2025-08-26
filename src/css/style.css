@@ -1,0 +1,229 @@
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+/* App container */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #153677, #4e085f);
+  padding: 2rem;
+}
+#app {
+  width: 100%;
+  max-width: 540px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 100px auto 20px;
+  padding: 40px 30px 70px;
+}
+header {
+  display: flex;
+  align-content: center;
+  margin-bottom: 20px;
+  gap: 1rem;
+}
+header h1 {
+  color: #002765;
+}
+
+header img {
+  width: 50px;
+  margin-left: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edeef0;
+  border-radius: 30px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+  font-weight: 14px;
+}
+
+button {
+  border: none;
+  outline: none;
+  padding: 16px 20px;
+  background: #ff5945;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 40px;
+}
+/* Form Section */
+#taskFormSection {
+  background: #fafafa;
+  padding: 1.5rem;
+  margin: 1rem auto;
+  border-radius: 8px;
+  max-width: 600px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#taskForm label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: #444;
+}
+
+#taskForm input,
+#taskForm textarea,
+#taskForm select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f9f9f9;
+  color: #333;
+}
+
+#taskForm button {
+  margin-top: 1rem;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  background: #6c8ebf;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#taskForm button:hover {
+  background: #587aa3;
+}
+
+/* Task List */
+#taskList {
+  max-width: 800px;
+  margin: 1rem auto;
+  padding: 1rem;
+}
+
+/* Task Card */
+.todo-card {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.todo-card h2 {
+  margin-top: 0;
+  color: #222;
+}
+
+.todo-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.priority-high {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.priority-medium {
+  color: #f0ad4e;
+  font-weight: bold;
+}
+
+.priority-low {
+  color: #5cb85c;
+  font-weight: bold;
+}
+
+#checklistItems {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Typing state */
+.checklist-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checklist-input input[type="text"] {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checklist-input button {
+  position: relative;
+  top: -6px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Saved state */
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+  background: #edeef0;
+  border-radius: 12px;
+}
+
+.checklist-item input[type="checkbox"] {
+  position: relative;
+  right: 5%;
+  margin: 0;
+  transform: scale(1.2);
+}
+.checklist-item input[type="checkbox"]:checked {
+  accent-color: #28a745;
+}
+.checklist-item label {
+  position: relative;
+  right: 46%;
+  top: 0.6rem;
+  text-align: center;
+  font-size: 1rem;
+}
+.error-message {
+  color: red;
+  font-size: 1rem;
+  margin-left: 8px;
+}
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.hidden {
+  display: none;
+}
