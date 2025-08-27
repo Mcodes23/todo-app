@@ -1,11 +1,13 @@
 import logoPath from "../asset/logo.png";
+import editPath from "../asset/edit.png";
+import deletePath from "../asset/bin.png";
 const todoContainer = document.getElementById("app");
 
 function renderHeader() {
   const header = document.createElement("header");
 
   const title = document.createElement("h1");
-  title.textContent = "My Todo App";
+  title.textContent = "My Todo";
 
   const logo = document.createElement("img");
   logo.src = logoPath;
@@ -16,6 +18,8 @@ function renderHeader() {
 }
 
 function renderQuickAdd() {
+  const div = document.createElement("div");
+  div.classList.add("input-wrapper");
   const inputContainer = document.createElement("div");
   inputContainer.classList.add("row");
 
@@ -27,8 +31,61 @@ function renderQuickAdd() {
   const addTaskBtn = document.createElement("button");
   addTaskBtn.textContent = "Add Task";
 
+  const errorMsg = document.createElement("div");
+  errorMsg.classList.add("error-message");
+
+  const listContainer = document.createElement("ul");
+  listContainer.classList.add("list-container");
+  listContainer.id = "list-container";
+
   inputContainer.append(inputElem, addTaskBtn);
-  return inputContainer;
+  div.append(inputContainer, errorMsg, listContainer);
+
+  addTaskBtn.addEventListener("click", () => {
+    if (inputElem.value === "") {
+      errorMsg.textContent = "please add a task!";
+      return;
+    }
+    errorMsg.textContent = "";
+
+    let li = document.createElement("li");
+    const taskText = document.createElement("span");
+    taskText.textContent = inputElem.value;
+
+    const checkIcon = document.createElement("span");
+    checkIcon.classList.add("check-icon");
+
+    inputElem.value = "";
+
+    checkIcon.addEventListener("click", () => {
+      li.classList.toggle("checked");
+    });
+
+    const editContainer = document.createElement("div");
+    editContainer.classList.add("task-additions");
+
+    const detailsBtn = document.createElement("button");
+    detailsBtn.classList.add("details-btn");
+    detailsBtn.textContent = "Details";
+
+    const updateImg = document.createElement("img");
+    updateImg.src = editPath;
+    updateImg.alt = "Edit icon";
+    updateImg.width = 24;
+    updateImg.height = 26;
+
+    const deleteImg = document.createElement("img");
+    deleteImg.src = deletePath;
+    deleteImg.alt = "trash icon";
+    deleteImg.width = 24;
+    deleteImg.height = 26;
+
+    editContainer.append(detailsBtn, updateImg, deleteImg);
+
+    li.append(checkIcon, taskText, editContainer);
+    listContainer.appendChild(li);
+  });
+  return div;
 }
 function renderTaskForm() {
   const taskFormSection = document.createElement("section");

@@ -36,7 +36,10 @@ header img {
   width: 50px;
   margin-left: 10px;
 }
-
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+}
 .row {
   display: flex;
   align-items: center;
@@ -44,7 +47,7 @@ header img {
   background: #edeef0;
   border-radius: 30px;
   padding-left: 20px;
-  margin-bottom: 25px;
+  margin-bottom: 0.8rem;
 }
 input {
   flex: 1;
@@ -64,6 +67,66 @@ button {
   font-size: 1rem;
   cursor: pointer;
   border-radius: 40px;
+}
+button:hover {
+  background: #ff5879;
+}
+
+.list-container li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #edeef0;
+  border-radius: 30px;
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 0.8rem;
+}
+.list-container li span {
+  flex: 1;
+}
+
+.check-icon {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  background-image: url("../asset/unchecked.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+li.checked .check-icon {
+  background-image: url("../asset/check.png");
+}
+li.checked span {
+  text-decoration: line-through;
+  color: #555;
+}
+.task-additions {
+  display: flex;
+  align-items: center;
+  margin-left: 6rem;
+  margin-right: 2rem;
+  gap: 2rem;
+}
+.details-btn {
+  background: transparent;
+  color: black;
+  border: 1px solid #ff5945;
+  border-radius: 10px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.3s ease-in;
+}
+
+.details-btn:hover {
+  background-color: #ff5945;
 }
 /* Form Section */
 #taskFormSection {
