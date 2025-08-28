@@ -15,7 +15,7 @@
 }
 #app {
   width: 100%;
-  max-width: 540px;
+  max-width: 550px;
   background: #fff;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -289,4 +289,40 @@ li.checked span {
 
 .hidden {
   display: none;
+}
+.details-section {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: #fafafa;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.details-section.hidden {
+  display: none;
+}
+
+.details-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.details-section p {
+  margin: 0.3rem 0;
+  color: #555;
+}
+
+.close-btn {
+  margin-top: 1rem;
+  background: crimson;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.close-btn:hover {
+  background: darkred;
 }

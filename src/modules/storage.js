@@ -1,6 +1,5 @@
 export function saveTodos(todos) {
   localStorage.setItem("Todos", JSON.stringify(todos));
-  return todos;
 }
 
 export function loadTodos() {
